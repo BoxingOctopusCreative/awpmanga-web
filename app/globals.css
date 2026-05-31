@@ -1,0 +1,1194 @@
+@import '../styles/awp-theme.css';
+
+/* Shell layout (page background + chrome colours from AWP palette) */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--awp-alabaster-grey);
+  color: var(--awp-midnight-violet);
+  font-family: var(--awp-font-sofia), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.awp-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.awp-shell:has(.awp-main--home) {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.awp-shell:has(.awp-main--home) .awp-spectrum-provider {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Spectrum Provider paints an opaque light canvas by default; keep chrome on body background */
+.awp-spectrum-provider {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: transparent !important;
+}
+
+.awp-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 7rem;
+  background-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .awp-main {
+    padding-bottom: 6rem;
+  }
+}
+
+.awp-main.awp-main--home {
+  flex: 1 1 0;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .awp-main.awp-main--home {
+    padding-bottom: 0;
+  }
+}
+
+.awp-main--inner {
+  position: relative;
+  align-items: flex-start;
+  padding-top: 2rem;
+  isolation: isolate;
+}
+
+.awp-main--inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('https://assets.awpmanga.ca/misc/banner1.jpg');
+  background-repeat: repeat;
+  background-size: 25%;
+  filter: contrast(0.5) brightness(0.5) saturate(0.5);
+}
+
+.awp-main--inner > .awp-container {
+  position: relative;
+  z-index: 1;
+}
+
+.awp-main--centered {
+  align-items: stretch;
+  padding-top: 0;
+}
+
+.awp-main--centered > .awp-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Embedded Sanity Studio: fill viewport (NextStudio uses #sanity at 100dvh) */
+body:has(#sanity) {
+  overflow: hidden;
+}
+
+body:has(#sanity) .awp-shell,
+body:has(#sanity) .awp-spectrum-provider {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.awp-container {
+  width: 100%;
+  max-width: var(--awp-page-max);
+  margin-left: auto;
+  margin-right: auto;
+  background-color: transparent;
+}
+
+.awp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .awp-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.awp-grid-2--center {
+  align-items: center;
+}
+
+.awp-grid-2--start {
+  align-items: start;
+}
+
+.awp-grid-2--book {
+  gap: 0.125rem;
+}
+
+@media (min-width: 768px) {
+  .awp-grid-2--book {
+    gap: 0.25rem;
+  }
+}
+
+.awp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.awp-stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.awp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.awp-page-title {
+  font-family: var(--awp-font-bebas);
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  color: var(--awp-alabaster-grey);
+}
+
+.awp-page-title--pb {
+  padding-bottom: 1.5rem;
+}
+
+.awp-page-content {
+  font-family: var(--awp-font-sofia);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  color: var(--awp-alabaster-grey);
+}
+
+.awp-page-content p {
+  margin-bottom: 1em;
+}
+
+.awp-page-content p:last-child {
+  margin-bottom: 0;
+}
+
+.awp-page-content ul {
+  list-style-type: square;
+  list-style-position: outside;
+  padding-left: 1.25rem;
+}
+
+.awp-page-content ul li > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.awp-page-content--large {
+  font-size: 1.875rem;
+}
+
+.awp-page-content--center-md {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .awp-page-content--center-md {
+    text-align: left;
+  }
+}
+
+.awp-age-gate {
+  max-width: 36rem;
+}
+
+.awp-age-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.awp-age-gate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--awp-soft-periwinkle);
+  color: var(--awp-off-white);
+  background: transparent;
+}
+
+.awp-age-gate-btn--primary {
+  background: var(--awp-soft-periwinkle);
+  color: var(--awp-deep-navy);
+  border-color: var(--awp-soft-periwinkle);
+}
+
+.awp-age-gate-btn--primary:hover:not(:disabled),
+.awp-age-gate-btn--primary:focus-visible {
+  filter: brightness(1.08);
+}
+
+.awp-age-gate-btn--primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.awp-age-gate-btn--secondary:hover,
+.awp-age-gate-btn--secondary:focus-visible {
+  color: var(--awp-soft-periwinkle);
+}
+
+.awp-age-gate-error {
+  margin-top: 1rem;
+  color: #f5a8a8;
+}
+
+.awp-social-icon {
+  width: 5%;
+  min-width: 32px;
+  display: inline-block;
+  margin-right: 1.25rem;
+  filter: grayscale(1);
+}
+
+.awp-social-icon--bright {
+  filter: grayscale(1) contrast(2) brightness(2);
+}
+
+.awp-social-icon--invert {
+  filter: grayscale(1) contrast(2) invert(1);
+}
+
+.awp-social-icon--combo {
+  filter: grayscale(1) invert(1) contrast(2) brightness(2);
+}
+
+.awp-link-plain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.awp-link-plain:hover,
+.awp-link-plain:active {
+  color: var(--awp-soft-periwinkle);
+}
+
+/* Sticky site header (main nav + optional books shelf subnav) */
+.awp-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+}
+
+/* Navigation + dropdown menus: soft periwinkle surface */
+.awp-nav {
+  width: 100%;
+  background-color: var(--awp-soft-periwinkle);
+  border-bottom: 2px solid var(--awp-midnight-violet);
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--awp-midnight-violet) 40%, transparent);
+}
+
+.awp-page-subnav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.25rem 1rem;
+  background-color: var(--awp-midnight-violet);
+  border-bottom: 2px solid var(--awp-soft-periwinkle);
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--awp-midnight-violet) 40%, transparent);
+}
+
+@media (min-width: 768px) {
+  .awp-page-subnav {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .awp-page-subnav {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.awp-page-subnav-title {
+  margin: 0;
+  font-family: var(--awp-font-bebas);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1;
+  text-align: center;
+  color: var(--awp-alabaster-grey);
+}
+
+.awp-nav-inner {
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.375rem 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .awp-nav-inner {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .awp-nav-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+.awp-nav-brand {
+  display: flex;
+  align-items: center;
+  grid-column: 1;
+  justify-self: start;
+}
+
+.awp-nav-logo {
+  width: 5.5rem;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--awp-midnight-violet) 65%, transparent));
+}
+
+.awp-nav-end {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+
+.awp-nav-social {
+  display: none;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awp-nav-social > li {
+  display: flex;
+  align-items: center;
+}
+
+.awp-nav-social-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.awp-nav-social-item::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.awp-nav-social-item:hover::before,
+.awp-nav-social-item:focus-within::before {
+  opacity: 1;
+  animation: awp-nav-social-glow 2.5s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .awp-nav-social {
+    display: flex;
+    flex-shrink: 0;
+  }
+}
+
+.awp-nav-social-tooltip {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 50%;
+  z-index: 60;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--awp-font-sofia);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--awp-alabaster-grey);
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: var(--awp-midnight-violet);
+  border: 1px solid var(--awp-soft-periwinkle);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--awp-midnight-violet) 50%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.awp-nav-social-item:hover .awp-nav-social-tooltip,
+.awp-nav-social-item:focus-within .awp-nav-social-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes awp-nav-social-glow {
+  0%,
+  100% {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--awp-midnight-violet) 45%, transparent),
+      0 0 8px 1px color-mix(in srgb, var(--awp-midnight-violet) 35%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--awp-midnight-violet) 45%, transparent),
+      0 0 12px 3px color-mix(in srgb, var(--awp-midnight-violet) 55%, transparent),
+      0 0 18px 5px color-mix(in srgb, var(--awp-soft-periwinkle) 50%, transparent);
+  }
+}
+
+.awp-nav-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--awp-alabaster-grey);
+  border-radius: 50%;
+  overflow: hidden;
+  line-height: 0;
+  opacity: 0.92;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--awp-midnight-violet) 45%, transparent);
+  transition: opacity 0.15s ease;
+}
+
+.awp-nav-social-link:hover,
+.awp-nav-social-link:focus-visible {
+  opacity: 1;
+}
+
+.awp-nav-social-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.awp-nav-social-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--awp-midnight-violet);
+  font-family: var(--awp-font-bebas);
+  font-size: 0.9375rem;
+}
+
+.awp-nav-mobile-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0 0.25rem;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .awp-nav-mobile-social {
+    display: none;
+  }
+}
+
+.awp-nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--awp-midnight-violet);
+}
+
+.awp-nav-hamburger:hover {
+  opacity: 0.85;
+}
+
+@media (min-width: 768px) {
+  .awp-nav-hamburger {
+    display: none;
+  }
+
+  .awp-nav-end {
+    display: none;
+  }
+}
+
+.awp-nav-hamburger-bar {
+  display: block;
+  height: 2px;
+  width: 1.5rem;
+  background: currentColor;
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.awp-nav-hamburger-bar--open:first-child {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.awp-nav-hamburger-bar--open:nth-child(2) {
+  opacity: 0;
+}
+
+.awp-nav-hamburger-bar--open:last-child {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+.awp-nav-desktop {
+  display: none;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-width: 0;
+  font-family: var(--awp-font-bebas);
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  line-height: 1;
+  color: var(--awp-midnight-violet);
+}
+
+@media (min-width: 768px) {
+  .awp-nav-desktop {
+    display: flex;
+  }
+}
+
+@keyframes awp-nav-link-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 6px color-mix(in srgb, var(--awp-midnight-violet) 50%, transparent),
+      0 0 12px color-mix(in srgb, var(--awp-alabaster-grey) 35%, transparent);
+  }
+
+  50% {
+    text-shadow: 0 0 8px color-mix(in srgb, var(--awp-midnight-violet) 70%, transparent),
+      0 0 16px color-mix(in srgb, var(--awp-alabaster-grey) 55%, transparent),
+      0 0 22px color-mix(in srgb, var(--awp-soft-periwinkle) 45%, transparent);
+  }
+}
+
+.awp-nav-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.awp-nav-link:hover,
+.awp-nav-link:active {
+  color: var(--awp-alabaster-grey);
+}
+
+.awp-nav-desktop > .awp-nav-link:hover,
+.awp-nav-desktop > .awp-nav-link:focus-visible,
+.awp-nav-mobile-stack > .awp-nav-link:hover,
+.awp-nav-mobile-stack > .awp-nav-link:focus-visible,
+.awp-nav-mobile-stack .awp-nav-mobile-disclosure:hover,
+.awp-nav-mobile-stack .awp-nav-mobile-disclosure:focus-visible {
+  animation: awp-nav-link-glow 2.5s ease-in-out infinite;
+}
+
+.awp-nav-link--active {
+  color: var(--awp-midnight-violet);
+  opacity: 0.65;
+}
+
+.awp-nav-link--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.awp-nav-soon {
+  margin-left: 0.35rem;
+  font-family: var(--awp-font-sofia);
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.awp-nav-mobile-disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.awp-nav-mobile-disclosure--tier2 {
+  font-size: 1.35rem;
+}
+
+.awp-nav-mobile-nested {
+  list-style: none;
+}
+
+.awp-nav-mobile-tier3 {
+  display: block;
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.awp-nav-hover-menu {
+  display: inline-flex;
+  align-items: center;
+}
+
+.awp-nav-menu-trigger.awp-nav-menu-trigger {
+  --spectrum-actionbutton-quiet-background-color: transparent;
+  --spectrum-actionbutton-quiet-background-color-hover: transparent;
+  --spectrum-actionbutton-quiet-background-color-key-focus: transparent;
+  --spectrum-actionbutton-quiet-background-color-down: transparent;
+  --spectrum-actionbutton-quiet-border-color: transparent;
+  --spectrum-actionbutton-quiet-border-color-hover: transparent;
+  --spectrum-actionbutton-quiet-border-color-key-focus: transparent;
+  --spectrum-actionbutton-quiet-border-color-down: transparent;
+  --spectrum-actionbutton-quiet-text-color-hover: var(--awp-alabaster-grey);
+  --spectrum-actionbutton-quiet-text-color-key-focus: var(--awp-alabaster-grey);
+  --spectrum-actionbutton-quiet-text-color-down: var(--awp-alabaster-grey);
+  color: inherit;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  border-radius: 4px;
+  min-height: unset;
+  height: auto;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.15s ease;
+}
+
+.awp-nav-menu-trigger.awp-nav-menu-trigger:hover,
+.awp-nav-menu-trigger.awp-nav-menu-trigger:active,
+.awp-nav-menu-trigger.awp-nav-menu-trigger:focus-visible,
+.awp-nav-menu-trigger.awp-nav-menu-trigger[aria-expanded='true'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[data-hovered],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[data-pressed],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[class*='is-hovered'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[class*='is-active'] {
+  color: var(--awp-alabaster-grey) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.awp-nav-menu-trigger.awp-nav-menu-trigger:hover [class*='ActionButton-label'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger:focus-visible [class*='ActionButton-label'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[aria-expanded='true'] [class*='ActionButton-label'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[data-hovered] [class*='ActionButton-label'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[data-pressed] [class*='ActionButton-label'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[class*='is-hovered'] [class*='ActionButton-label'],
+.awp-nav-menu-trigger.awp-nav-menu-trigger[class*='is-active'] [class*='ActionButton-label'] {
+  animation: awp-nav-link-glow 2.5s ease-in-out infinite;
+}
+
+.awp-nav-menu-trigger.awp-nav-menu-trigger [class*='ActionButton-label'] {
+  color: inherit;
+}
+
+/* Books / Shop dropdowns (Spectrum popovers + mobile disclosure lists) */
+.awp-nav-submenu {
+  --spectrum-alias-background-color-default: var(--awp-midnight-violet);
+  --spectrum-alias-background-color-hover: color-mix(
+    in srgb,
+    var(--awp-midnight-violet) 85%,
+    var(--awp-soft-periwinkle)
+  );
+  --spectrum-alias-background-color-key-focus: color-mix(
+    in srgb,
+    var(--awp-midnight-violet) 85%,
+    var(--awp-soft-periwinkle)
+  );
+  --spectrum-alias-text-color: var(--awp-soft-periwinkle);
+  --spectrum-alias-text-color-hover: var(--awp-alabaster-grey);
+  --spectrum-alias-text-color-key-focus: var(--awp-alabaster-grey);
+  --spectrum-alias-text-color-selected: var(--awp-alabaster-grey);
+  background-color: var(--awp-midnight-violet);
+  color: var(--awp-soft-periwinkle);
+  border: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  font-family: var(--awp-font-bebas);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.1;
+}
+
+.awp-nav-submenu [role='menuitem'] {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  min-height: 2rem;
+}
+
+/*
+ * Spectrum MenuTrigger renders a gray popover shell (border + drop-shadow) around the
+ * menu list. Style every layer that wraps .awp-nav-submenu so only the violet panel shows.
+ */
+[data-testid='popover']:has(.awp-nav-submenu),
+[class*='spectrum-Menu-wrapper']:has(.awp-nav-submenu) {
+  --spectrum-popover-background-color: var(--awp-midnight-violet);
+  --spectrum-popover-border-color: var(--awp-soft-periwinkle);
+  --spectrum-popover-border-size: 2px;
+  --spectrum-alias-border-size-thin: 2px;
+  --spectrum-popover-shadow-blur: 0;
+}
+
+[data-testid='popover']:has(.awp-nav-submenu) {
+  background-color: var(--awp-midnight-violet) !important;
+  border: 2px solid var(--awp-soft-periwinkle) !important;
+  border-radius: 0.75rem !important;
+  overflow: visible !important;
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--awp-midnight-violet) 40%, transparent) !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  clip-path: none !important;
+  outline: none !important;
+  min-width: unset;
+  min-height: unset;
+}
+
+[class*='spectrum-Menu-wrapper']:has(.awp-nav-submenu) {
+  background-color: var(--awp-midnight-violet) !important;
+  border: none !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+[class*='spectrum-Menu-wrapper']:has(.awp-nav-submenu) [role='presentation'],
+[class*='spectrum-Submenu-wrapper']:has(.awp-nav-submenu) {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: inherit !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+.awp-nav-mobile-panel {
+  border-top: 1px solid color-mix(in srgb, var(--awp-midnight-violet) 35%, transparent);
+  padding: 0 1rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .awp-nav-mobile-panel {
+    display: none;
+  }
+}
+
+.awp-nav-mobile-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--awp-font-bebas);
+  font-size: 1.875rem;
+  padding-top: 0.75rem;
+  color: var(--awp-midnight-violet);
+}
+
+.awp-nav-mobile-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.625rem 0.875rem;
+  margin-left: 0.25rem;
+  background-color: var(--awp-midnight-violet);
+  color: var(--awp-soft-periwinkle);
+  border: 2px solid var(--awp-soft-periwinkle);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 8px color-mix(in srgb, var(--awp-midnight-violet) 40%, transparent);
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.awp-nav-mobile-submenu .awp-nav-mobile-disclosure {
+  color: var(--awp-soft-periwinkle);
+}
+
+.awp-nav-mobile-submenu .awp-nav-mobile-disclosure:hover,
+.awp-nav-mobile-submenu .awp-nav-mobile-disclosure:focus-visible {
+  color: var(--awp-alabaster-grey);
+}
+
+.awp-nav-mobile-submenu .awp-nav-link {
+  color: var(--awp-soft-periwinkle);
+}
+
+.awp-nav-mobile-submenu .awp-nav-link:hover,
+.awp-nav-mobile-submenu .awp-nav-link:active,
+.awp-nav-mobile-submenu .awp-nav-link:focus-visible {
+  color: var(--awp-alabaster-grey);
+}
+
+.awp-nav-mobile-submenu .awp-nav-link--active {
+  color: var(--awp-alabaster-grey);
+  opacity: 1;
+}
+
+.awp-nav-mobile-submenu .awp-nav-mobile-disclosure--tier2 {
+  font-size: inherit;
+}
+
+.awp-nav-mobile-submenu .awp-nav-mobile-tier3 {
+  font-size: 1.125rem;
+}
+
+.awp-nav-mobile-submenu-link {
+  font-size: inherit;
+}
+
+/* Footer: soft periwinkle band to match menu chrome */
+.awp-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  width: 100%;
+  background-color: var(--awp-midnight-violet);
+  border-top: 2px solid var(--awp-soft-periwinkle);
+  box-shadow: 0 -4px 8px color-mix(in srgb, var(--awp-midnight-violet) 40%, transparent);
+  padding-top: 0.50rem;
+  padding-bottom: calc(0.50rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .awp-footer {
+    padding-top: 0.75rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+.awp-footer-inner {
+  text-align: center;
+  font-family: var(--awp-font-bebas);
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+  color: var(--awp-soft-periwinkle);
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+/* Home hero */
+.awp-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .awp-hero {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.awp-hero-logo-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-left: 1rem;
+}
+
+@media (min-width: 768px) {
+  .awp-hero-logo-wrap {
+    padding-left: 3rem;
+  }
+}
+
+.awp-hero-logo {
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.awp-hero-tagline {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  font-family: var(--awp-font-bebas);
+  font-size: clamp(2.75rem, 8vw, 5.625rem);
+  line-height: 1;
+  margin-top: 1.5rem;
+  text-align: left;
+  color: var(--awp-midnight-violet);
+}
+
+.awp-hero-tagline--below-carousel {
+  justify-content: center;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .awp-hero-tagline {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .awp-hero-tagline--below-carousel {
+    margin-top: 2rem;
+    text-align: center;
+  }
+}
+
+.awp-img-rounded-full {
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  border-radius: 9999px;
+  filter: grayscale(1) contrast(1.5);
+}
+
+.awp-img-contained {
+  width: 50%;
+  max-width: 28rem;
+  height: auto;
+}
+
+.awp-about-logo {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .awp-about-logo {
+    max-width: 32rem;
+  }
+}
+
+.awp-book-heading {
+  font-family: var(--awp-font-bebas);
+  font-size: 3rem;
+  line-height: 1;
+  margin: 0;
+  color: var(--awp-alabaster-grey);
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .awp-book-heading--hide-portrait {
+    display: none;
+  }
+}
+
+.awp-book-desc {
+  font-size: 1.75rem;
+  color: var(--awp-alabaster-grey);
+  margin-top: 0.25rem;
+}
+
+.awp-book-desc > :first-child {
+  margin-top: 0.5rem;
+}
+
+.awp-not-found-copy {
+  line-height: 1;
+  margin-top: 6rem;
+}
+
+@media (min-width: 768px) {
+  .awp-not-found-copy {
+    margin-top: 100px;
+  }
+}
+
+.awp-space-y-8 > * + * {
+  margin-top: 2rem;
+}
+
+.awp-mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+/* Home page hero carousel (fills main between nav and footer) */
+.awp-carousel {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--awp-periwinkle);
+  container-type: inline-size;
+}
+
+.awp-carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease-in-out;
+  will-change: transform;
+}
+
+.awp-carousel-track--instant {
+  transition: none;
+}
+
+.awp-carousel-slide {
+  position: relative;
+  flex: 0 0 100cqi;
+  width: 100cqi;
+  height: 100%;
+}
+
+.awp-carousel-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+.awp-carousel-image {
+  object-fit: cover;
+}
+
+.awp-carousel-logo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 1.5rem;
+}
+
+@keyframes awp-carousel-logo-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--awp-black) 70%, transparent))
+      drop-shadow(0 0 14px color-mix(in srgb, var(--awp-alabaster-grey) 45%, transparent))
+      drop-shadow(0 0 28px color-mix(in srgb, var(--awp-soft-periwinkle) 40%, transparent));
+  }
+
+  50% {
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--awp-black) 70%, transparent))
+      drop-shadow(0 0 22px color-mix(in srgb, var(--awp-alabaster-grey) 75%, transparent))
+      drop-shadow(0 0 40px color-mix(in srgb, var(--awp-soft-periwinkle) 65%, transparent))
+      drop-shadow(0 0 56px color-mix(in srgb, var(--awp-periwinkle) 50%, transparent));
+  }
+}
+
+.awp-carousel-logo-img {
+  width: min(90%, 40rem);
+  height: auto;
+  max-height: 88%;
+  object-fit: contain;
+  animation: awp-carousel-logo-glow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awp-carousel-logo-img {
+    animation: none;
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--awp-black) 70%, transparent))
+      drop-shadow(0 0 20px color-mix(in srgb, var(--awp-alabaster-grey) 55%, transparent));
+  }
+
+  .awp-nav-desktop > .awp-nav-link:hover,
+  .awp-nav-desktop > .awp-nav-link:focus-visible,
+  .awp-nav-mobile-stack > .awp-nav-link:hover,
+  .awp-nav-mobile-stack > .awp-nav-link:focus-visible,
+  .awp-nav-mobile-stack .awp-nav-mobile-disclosure:hover,
+  .awp-nav-mobile-stack .awp-nav-mobile-disclosure:focus-visible,
+  .awp-nav-menu-trigger.awp-nav-menu-trigger:hover [class*='ActionButton-label'],
+  .awp-nav-menu-trigger.awp-nav-menu-trigger:focus-visible [class*='ActionButton-label'],
+  .awp-nav-menu-trigger.awp-nav-menu-trigger[aria-expanded='true'] [class*='ActionButton-label'],
+  .awp-nav-menu-trigger.awp-nav-menu-trigger[data-hovered] [class*='ActionButton-label'],
+  .awp-nav-menu-trigger.awp-nav-menu-trigger[data-pressed] [class*='ActionButton-label'],
+  .awp-nav-menu-trigger.awp-nav-menu-trigger[class*='is-hovered'] [class*='ActionButton-label'],
+  .awp-nav-menu-trigger.awp-nav-menu-trigger[class*='is-active'] [class*='ActionButton-label'] {
+    animation: none;
+    text-shadow: 0 0 10px color-mix(in srgb, var(--awp-midnight-violet) 45%, transparent),
+      0 0 14px color-mix(in srgb, var(--awp-alabaster-grey) 35%, transparent);
+  }
+
+  .awp-nav-social-item:hover::before,
+  .awp-nav-social-item:focus-within::before {
+    animation: none;
+    box-shadow: 0 0 12px 3px color-mix(in srgb, var(--awp-midnight-violet) 45%, transparent);
+  }
+}

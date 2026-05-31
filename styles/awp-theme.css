@@ -1,0 +1,28 @@
+/**
+ * Alpha Wave Productions palette (from awp-main.scss).
+ * Canonical CSS custom properties for the site shell.
+ */
+:root {
+  --awp-black: #000000;
+  --awp-soft-periwinkle: #968dcf;
+  --awp-midnight-violet: #181528;
+  --awp-periwinkle: #cfcbe9;
+  --awp-wisteria: #b2abd9;
+  --awp-alabaster-grey: #e5e5e5;
+
+  --awp-gradient-top: linear-gradient(
+    0deg,
+    var(--awp-black),
+    var(--awp-soft-periwinkle),
+    var(--awp-midnight-violet),
+    var(--awp-periwinkle),
+    var(--awp-wisteria),
+    var(--awp-alabaster-grey)
+  );
+
+  --awp-font-bebas: var(--font-bebas), sans-serif;
+  --awp-font-sofia: var(--font-sofia-sans-condensed), sans-serif;
+
+  --awp-page-max: 80rem;
+  --awp-break-md: 768px;
+}

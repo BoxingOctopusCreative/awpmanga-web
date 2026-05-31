@@ -1,0 +1,22 @@
+{
+  "short_name": "Alpha Wave Productions",
+  "name": "Alpha Wave Productions",
+  "icons": [
+    {
+      "src": "https://assets.awpmanga.ca/brand/favicon.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://assets.awpmanga.ca/brand/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#e5e5e5",
+  "background_color": "#e5e5e5"
+}
